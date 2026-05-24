@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyChat Pro</title>
+
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- SOCKET.IO -->
+    <script src="/socket.io/socket.io.js"></script>
+
+    <!-- EMOJI MART -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/emoji-mart@latest/css/emoji-mart.css">
+    <script src="https://cdn.jsdelivr.net/npm/emoji-mart@latest/dist/browser.js"></script>
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <!-- BRAND -->
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fas fa-comment-dots"></i>
+            </div>
+
+            <div>
+                <h1>SkyChat</h1>
+                <p>Messenger</p>
+            </div>
+        </div>
+
+        <!-- PROFILE -->
+        <div class="profile-card">
+            <div class="avatar" id="profile-avatar">G</div>
+
+            <h3 id="profile-name">Guest</h3>
+
+            <p class="online-status">
+                <span></span>
+                Online
+            </p>
+        </div>
+
+        <!-- LOGOUT -->
+        <button id="logout-btn" class="logout-btn" type="button">
+            Logout
+        </button>
+
+        <!-- INBOX -->
+        <div class="inbox">
+            <h4>Recent Chats</h4>
+
+            <div class="chat-user active">
+                <div class="mini-avatar">G</div>
+
+                <div>
+                    <h5>General Room</h5>
+                    <p>Live conversation</p>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-chat">
+
+        <!-- JOIN SCREEN -->
+        <section class="join-screen" id="join-screen">
+            <div class="join-card">
+                <h2>Welcome to SkyChat</h2>
+                <p>Enter your name to continue</p>
+
+                <input
+                    type="text"
+                    id="username-input"
+                    placeholder="Your username"
+                >
+
+                <button
+                    id="join-btn"
+                    type="button"
+                    aria-label="Enter Chat"
+                >
+                    Enter Chat
+                </button>
+            </div>
+        </section>
+
+        <!-- CHAT SCREEN -->
+        <section class="chat-screen hidden" id="chat-screen">
+
+            <!-- HEADER -->
+            <header class="chat-header">
+
+                <div class="chat-user-info">
+                    <div class="mini-avatar large">G</div>
+
+                    <div>
+                        <h2>General Room</h2>
+                        <p id="typing-status">Active now</p>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+
+                    <!-- ONLINE COUNT -->
+                    <div class="online-count" id="online-count">
+                        1 Online
+                    </div>
+
+                    <!-- VOICE -->
+                    <button
+                        type="button"
+                        aria-label="Voice Call"
+                    >
+                        <i class="fas fa-phone"></i>
+                    </button>
+
+                    <!-- VIDEO -->
+                    <button
+                        type="button"
+                        aria-label="Video Call"
+                    >
+                        <i class="fas fa-video"></i>
+                    </button>
+
+                </div>
+
+            </header>
+
+            <!-- MESSAGES -->
+            <div class="chat-messages" id="chat-messages"></div>
+
+            <!-- EMOJI PICKER -->
+            <div class="emoji-picker-container hidden" id="emoji-picker-container"></div>
+
+            <!-- INPUT -->
+            <div class="chat-input-area">
+
+                <!-- FILE -->
+                <label for="file-input" class="tool-btn" aria-label="Attach File">
+                    <i class="fas fa-paperclip"></i>
+                </label>
+
+                <input
+                    type="file"
+                    id="file-input"
+                    hidden
+                >
+
+                <!-- MESSAGE -->
+                <input
+                    type="text"
+                    id="message-input"
+                    placeholder="Type your message..."
+                >
+
+                <!-- EMOJI -->
+                <button
+                    class="tool-btn"
+                    type="button"
+                    id="emoji-btn"
+                    aria-label="Emoji Picker"
+                >
+                    <i class="far fa-face-smile"></i>
+                </button>
+
+                <!-- SEND -->
+                <button
+                    id="send-btn"
+                    class="send-btn"
+                    type="button"
+                    aria-label="Send Message"
+                >
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

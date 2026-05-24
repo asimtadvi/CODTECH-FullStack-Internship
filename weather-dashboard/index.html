@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyCast Premium Dashboard</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="welcome-block">
+      <h2 id="greeting">Good Morning</h2>
+      <p id="date">Loading...</p>
+    </div>
+
+    <div class="search-bar">
+      <input type="text" id="city-input" placeholder="Search city weather...">
+      <button id="search-btn" aria-label="Search Weather">
+        <i class="fas fa-search"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero-grid">
+
+    <!-- BIG CARD -->
+    <div class="hero-main-card">
+      <div class="hero-left">
+        <p class="label">Current Weather</p>
+        <h1 id="temperature">--°C</h1>
+        <h3 id="weather-condition">Loading...</h3>
+        <p id="city-name">Nagpur</p>
+      </div>
+
+      <div class="hero-right">
+        <i class="fas fa-cloud-sun"></i>
+      </div>
+    </div>
+
+    <!-- MINI STATS -->
+    <div class="quick-panel">
+
+      <div class="mini-card">
+        <i class="fas fa-tint"></i>
+        <span>Humidity</span>
+        <p id="humidity">--%</p>
+      </div>
+
+      <div class="mini-card">
+        <i class="fas fa-wind"></i>
+        <span>Wind</span>
+        <p id="wind">-- km/h</p>
+      </div>
+
+      <div class="mini-card">
+        <i class="fas fa-compress-alt"></i>
+        <span>Pressure</span>
+        <p id="pressure">-- hPa</p>
+      </div>
+
+      <div class="mini-card">
+        <i class="fas fa-temperature-high"></i>
+        <span>Feels Like</span>
+        <p id="feels-like">--°C</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CHART -->
+  <section class="premium-section">
+    <div class="section-title">Temperature Trend</div>
+    <div class="chart-wrapper">
+      <canvas id="weatherChart"></canvas>
+    </div>
+  </section>
+
+  <!-- FORECAST -->
+  <section class="premium-section">
+    <div class="section-title">5 Day Forecast</div>
+    <div id="forecast-list" class="forecast-grid"></div>
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
